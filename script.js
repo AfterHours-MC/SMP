@@ -17,6 +17,8 @@
       let waveActive = false;
       let waveLooping = false;
       const waves = [];
+      const shootingStars = [];
+      let lastStarSpawn = 0;
 
       const seeded = (seed) => {
         const value = Math.sin(seed * 12.9898) * 43758.5453;
@@ -130,14 +132,16 @@
         const moonX = width * (isMobile ? 0.77 : 0.34) - (isMobile ? localScroll * width * 0.035 : 0);
         const moonY = height * (isMobile ? 0.19 : 0.365) + (isMobile ? localScroll * 24 : 0);
         const moonSize = isMobile ? 76 : 110;
-        const glowOuter = isMobile ? 152 : 220;
-        const glowInner = isMobile ? 104 : 150;
-        const moonPulse = isMobile ? 1 : 0.85 + 0.15 * Math.sin(now * 2.5);
-        
-        skyCtx.fillStyle = `rgba(255, 206, 91, ${0.08 * moonPulse})`;
-        skyCtx.fillRect(moonX - glowOuter/2, moonY - glowOuter/2, glowOuter, glowOuter);
-        skyCtx.fillStyle = `rgba(255, 206, 91, ${0.16 * moonPulse})`;
-        skyCtx.fillRect(moonX - glowInner/2, moonY - glowInner/2, glowInner, glowInner);
+        const innerSize = isMobile ? 52 : 75;
+
+        const moonPulse = 0.5 + 0.5 * Math.sin(now * 1.5);
+        const outerAlpha = (0.04 + 0.05 * moonPulse).toFixed(3);
+        const innerAlpha = (0.10 + 0.08 * moonPulse).toFixed(3);
+
+        skyCtx.fillStyle = `rgba(255, 206, 91, ${outerAlpha})`;
+        skyCtx.fillRect(moonX - moonSize, moonY - moonSize, moonSize * 2, moonSize * 2);
+        skyCtx.fillStyle = `rgba(255, 206, 91, ${innerAlpha})`;
+        skyCtx.fillRect(moonX - innerSize, moonY - innerSize, innerSize * 2, innerSize * 2);
         drawPixelCrescent(skyCtx, moonX, moonY, moonSize);
 
         particles.forEach((p) => {
@@ -152,6 +156,63 @@
           skyCtx.fillStyle = `rgba(255, 232, 160, ${a.toFixed(3)})`;
           skyCtx.fillRect(px - s * 0.5, py - s * 0.5, s, s);
         });
+
+        if (!reduceMotion) {
+          if (now - lastStarSpawn > 1.5 && Math.random() < 0.005) {
+            lastStarSpawn = now;
+            shootingStars.push({
+              startX: Math.random() * 0.75 + 0.25,
+              startY: Math.random() * 0.25,
+              dx: -0.3 - Math.random() * 0.3,
+              dy: 0.15 + Math.random() * 0.2,
+              birth: now,
+              duration: 1.0 + Math.random() * 0.8
+            });
+          }
+
+          for (let i = shootingStars.length - 1; i >= 0; i--) {
+            const star = shootingStars[i];
+            const age = now - star.birth;
+            const progress = age / star.duration;
+
+            if (progress >= 1) {
+              shootingStars.splice(i, 1);
+              continue;
+            }
+
+            const easeLife = (1 - progress) * (1 - progress);
+            const currentX = star.startX + star.dx * age;
+            const currentY = star.startY + star.dy * age;
+            
+            const headX = currentX * width;
+            const headY = currentY * height * 0.72 - window.scrollY * 0.018;
+            
+            const tailLengthX = star.dx * 0.35 * easeLife;
+            const tailLengthY = star.dy * 0.35 * easeLife;
+            const tailX = (currentX - tailLengthX) * width;
+            const tailY = (currentY - tailLengthY) * height * 0.72 - window.scrollY * 0.018;
+
+            const grad = skyCtx.createLinearGradient(tailX, tailY, headX, headY);
+            grad.addColorStop(0, "rgba(255, 235, 170, 0)");
+            grad.addColorStop(1, `rgba(255, 245, 210, ${easeLife.toFixed(2)})`);
+            
+            skyCtx.strokeStyle = grad;
+            skyCtx.lineWidth = 1.8;
+            skyCtx.beginPath();
+            skyCtx.moveTo(tailX, tailY);
+            skyCtx.lineTo(headX, headY);
+            skyCtx.stroke();
+
+            skyCtx.fillStyle = `rgba(255, 255, 255, ${easeLife.toFixed(2)})`;
+            skyCtx.beginPath();
+            skyCtx.arc(headX, headY, 1.5, 0, Math.PI * 2);
+            skyCtx.fill();
+            skyCtx.fillStyle = `rgba(255, 245, 210, ${(easeLife * 0.5).toFixed(2)})`;
+            skyCtx.beginPath();
+            skyCtx.arc(headX, headY, 4, 0, Math.PI * 2);
+            skyCtx.fill();
+          }
+        }
 
         const horizon = height * (0.72 + localScroll * 0.08);
         polygon(skyCtx, [

@@ -126,13 +126,19 @@
           skyCtx.fillRect(Math.round(x), Math.round(y), star.size, star.size);
         });
 
-        const moonX = width * (width < 700 ? 0.77 : 0.74) - localScroll * width * 0.035;
-        const moonY = height * 0.19 + localScroll * 24;
-        skyCtx.fillStyle = "rgba(255, 206, 91, 0.08)";
-        skyCtx.fillRect(moonX - 76, moonY - 76, 152, 152);
-        skyCtx.fillStyle = "rgba(255, 206, 91, 0.16)";
-        skyCtx.fillRect(moonX - 52, moonY - 52, 104, 104);
-        drawPixelCrescent(skyCtx, moonX, moonY, 76);
+        const isMobile = width < 700;
+        const moonX = width * (isMobile ? 0.77 : 0.34) - (isMobile ? localScroll * width * 0.035 : 0);
+        const moonY = height * (isMobile ? 0.19 : 0.365) + (isMobile ? localScroll * 24 : 0);
+        const moonSize = isMobile ? 76 : 110;
+        const glowOuter = isMobile ? 152 : 220;
+        const glowInner = isMobile ? 104 : 150;
+        const moonPulse = isMobile ? 1 : 0.85 + 0.15 * Math.sin(now * 2.5);
+        
+        skyCtx.fillStyle = `rgba(255, 206, 91, ${0.08 * moonPulse})`;
+        skyCtx.fillRect(moonX - glowOuter/2, moonY - glowOuter/2, glowOuter, glowOuter);
+        skyCtx.fillStyle = `rgba(255, 206, 91, ${0.16 * moonPulse})`;
+        skyCtx.fillRect(moonX - glowInner/2, moonY - glowInner/2, glowInner, glowInner);
+        drawPixelCrescent(skyCtx, moonX, moonY, moonSize);
 
         particles.forEach((p) => {
           const px = (p.x + Math.sin(now * p.driftX + p.phase) * 0.06) * width;

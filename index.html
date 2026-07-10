@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="After Hours SMP is a coming soon Java semi-vanilla Minecraft server for premium and cracked players on 1.21.11.">
+  <title>After Hours SMP</title>
+  <meta name="theme-color" content="#06070a">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="After Hours SMP — Java Semi-Vanilla Minecraft Server">
+  <meta property="og:description" content="A coming-soon Java semi-vanilla Minecraft SMP for premium and cracked players on 1.21.11. When school ends, the adventure begins.">
+  <meta property="og:site_name" content="After Hours SMP">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="After Hours SMP">
+  <meta name="twitter:description" content="A coming-soon Java semi-vanilla Minecraft SMP for premium and cracked players.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b1118'/%3E%3Ccircle cx='14' cy='16' r='9' fill='%23ffe184'/%3E%3Ccircle cx='19' cy='14' r='8' fill='%230b1118'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@100..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="intro-active">
+  <div class="cursor-glow" aria-hidden="true"></div>
+  <div class="intro-screen" id="introScreen" aria-hidden="true">
+    <div class="intro-moon"></div>
+    <div class="intro-crosshair"></div>
+    <div class="intro-content">
+      <p class="intro-label">After Hours SMP</p>
+      <div class="intro-title"><span>After</span><span>Hours</span></div>
+      <div class="intro-progress"><span></span></div>
+      <p class="intro-status">Opening the world</p>
+    </div>
+    <p class="intro-hint">Click anywhere to enter</p>
+  </div>
+  <a class="skip-link" href="#world">Skip to content</a>
+  <div class="page-progress" aria-hidden="true"><span></span></div>
+
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="After Hours SMP home">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span class="brand-text">After Hours SMP</span>
+    </a>
+    <nav class="desktop-nav" aria-label="Primary navigation">
+      <a href="#world">World</a>
+      <a href="#features">Features</a>
+      <a href="#launch">Launch</a>
+      <a href="#rules">Rules</a>
+    </nav>
+    <a class="header-status" href="#launch"><span class="status-dot" aria-hidden="true"></span>Coming Soon</a>
+    <button class="menu-toggle" type="button" aria-label="Open navigation" aria-controls="mobile-menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+
+  <nav class="mobile-menu" id="mobile-menu" aria-label="Mobile navigation" aria-hidden="true">
+    <a href="#world">World</a>
+    <a href="#features">Features</a>
+    <a href="#launch">Launch</a>
+    <a href="#rules">Rules</a>
+  </nav>
+
+  <main id="top">
+    <section class="section hero" aria-labelledby="hero-title">
+      <canvas id="skyCanvas" aria-hidden="true"></canvas>
+      <div class="hero__inner">
+        <div class="hero-copy" data-reveal>
+          <p class="eyebrow">Java semi-vanilla server</p>
+          <h1 class="logo-stack" id="hero-title">
+            <span class="logo-stack__word logo-stack__word--after">After</span>
+            <span class="logo-stack__word logo-stack__word--hours">Hours</span>
+            <span class="logo-stack__sub">SMP <small>Java 1.21.11</small></span>
+          </h1>
+          <p class="hero-lead"><strong>When school ends, the adventure begins.</strong> A player-built Java SMP with survival at its center and just enough polish to keep the good parts moving.</p>
+          <div class="hero-facts" aria-label="Server details">
+            <div class="hero-fact"><strong>Java SMP</strong><span>Platform</span></div>
+            <div class="hero-fact"><strong>Semi-Vanilla</strong><span>Gameplay</span></div>
+            <div class="hero-fact"><strong>Premium + Cracked</strong><span>Access</span></div>
+          </div>
+          <div class="hero-actions">
+            <a class="button button--discord" href="https://discord.gg/smCFjtJXNA" target="_blank" rel="noopener noreferrer">Join Our Discord</a>
+            <a class="button button--quiet" href="#world">Explore The Server</a>
+          </div>
+        </div>
+
+        <div class="hero-scene">
+          <figure class="world-window" aria-labelledby="scene-caption">
+            <div class="world-window__top"><span>Spawn Preview</span><span>Afterhours.world</span></div>
+            <div class="world-window__frame">
+              <canvas id="villageCanvas" width="640" height="580" aria-label="An isometric block-built After Hours village"></canvas>
+            </div>
+            <figcaption class="world-window__bottom" id="scene-caption"><span>Fresh world, first night</span><span>Build your story</span></figcaption>
+          </figure>
+        </div>
+      </div>
+      <a class="scroll-cue" href="#world">Scroll to explore</a>
+    </section>
+
+    <section class="signal-bar" aria-label="Server highlights">
+      <div class="signal-bar__inner">
+        <div class="signal-bar__item"><span class="sb-pip" aria-hidden="true"></span>Premium + Cracked</div>
+        <div class="signal-bar__item"><span class="sb-pip sb-pip--moss" aria-hidden="true"></span>Any version-friendly community</div>
+        <div class="signal-bar__item"><span class="sb-pip sb-pip--gold" aria-hidden="true"></span>Est. 2024</div>
+      </div>
+    </section>
+
+    <section class="section paper-section" id="world" aria-labelledby="world-title">
+      <div class="section-shell">
+        <div data-reveal data-section="01">
+          <p class="section-kicker">Built by players</p>
+          <h2 class="section-title section-title--paper" id="world-title">The world stays Minecraft.</h2>
+          <p class="section-lead">After Hours protects the rhythm that makes a good SMP stick: a fresh place to survive, a reason to come back, and a community that turns ordinary terrain into shared history.</p>
+        </div>
+        <div class="world-layout">
+          <div class="world-points" data-reveal>
+            <article class="world-point">
+              <span class="world-point__index">01</span>
+              <div><h3>Survival with room to breathe</h3><p>Gather, explore, trade, build something real, and let the map become more interesting because players have been there.</p></div>
+            </article>
+            <article class="world-point">
+              <span class="world-point__index">02</span>
+              <div><h3>Convenience without replacing the game</h3><p>SetHome, SimpleBack, SimpleTPA, and restored skins reduce dead time while the risk, travel, and discovery still matter.</p></div>
+            </article>
+            <article class="world-point">
+              <span class="world-point__index">03</span>
+              <div><h3>One shared after-hours crowd</h3><p>Premium and cracked players can join the same server. Bring a crew or arrive alone and make a place for yourself.</p></div>
+            </article>
+          </div>
+          <aside class="server-sheet" data-reveal aria-label="Server snapshot">
+            <h3>Server<br>Snapshot</h3>
+            <p>Simple where it should be, deliberate where it counts.</p>
+            <dl class="server-specs">
+              <div><dt>Mode</dt><dd>Java SMP</dd></div>
+              <div><dt>Flavor</dt><dd>Semi-Vanilla</dd></div>
+              <div><dt>Version</dt><dd>1.21.11</dd></div>
+              <div><dt>Access</dt><dd>Premium + Cracked</dd></div>
+              <div><dt>Core</dt><dd>AuthMe, GrimAC, TPA</dd></div>
+              <div><dt>State</dt><dd>Coming Soon</dd></div>
+            </dl>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section feature-section" id="features" aria-labelledby="features-title">
+      <div class="section-shell">
+        <div data-reveal data-section="02">
+          <p class="section-kicker">The good kind of extra</p>
+          <h2 class="section-title section-title--night" id="features-title">Polished, not overbuilt.</h2>
+          <p class="section-lead">The server has a clear point of view. Useful systems stay quiet in the background so the world, your friends, and the survival loop remain the main event.</p>
+        </div>
+        <div class="feature-grid">
+          <article class="feature-card" data-reveal>
+            <span class="feature-card__number">01</span>
+            <h3>Survival first</h3>
+            <p>No bloated RPG grind. Mine, build, trade, explore, and make your own endgame.</p>
+          </article>
+          <article class="feature-card" data-reveal>
+            <span class="feature-card__number">02</span>
+            <h3>Clean combat</h3>
+            <p>GrimAC protects honest fights and keeps client-side advantages out of the server.</p>
+          </article>
+          <article class="feature-card" data-reveal>
+            <span class="feature-card__number">03</span>
+            <h3>Useful travel</h3>
+            <p>Home, back, and player requests keep friends connected without flattening every journey.</p>
+          </article>
+          <article class="feature-card" data-reveal>
+            <span class="feature-card__number">04</span>
+            <h3>Open access</h3>
+            <p>Premium and cracked accounts belong in the same world, with practical account protection in place.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section launch-section" id="launch" aria-labelledby="launch-title">
+      <div class="launch-grid">
+        <div data-reveal data-section="03">
+          <p class="launch-label">Launch status</p>
+          <h2 class="launch-title" id="launch-title"><span>Coming</span><span>Soon</span></h2>
+          <p class="launch-copy">The address drops when the world is ready for its first proper night. Until then, expect a fresh start, a level playing field, and a server built for the hours that are actually yours.</p>
+        </div>
+        <aside class="launch-card" data-reveal aria-label="Launch details">
+          <h3>First night<br>matters.</h3>
+          <p>The map opens clean. Everyone begins with the same chance to make the early landmarks memorable.</p>
+          <dl class="launch-list">
+            <div><dt>Server IP</dt><dd>Revealed at launch</dd></div>
+            <div><dt>World</dt><dd>Fresh survival start</dd></div>
+            <div><dt>Players</dt><dd>Premium + cracked</dd></div>
+          </dl>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section rules-section" id="rules" aria-labelledby="rules-title">
+      <div class="rules-layout">
+        <div class="rules-intro" data-reveal data-section="04">
+          <p class="section-kicker">Semi-anarchy code</p>
+          <h2 class="rules-title" id="rules-title">Freedom is wide open.<span>Play fair.</span></h2>
+          <p>Build, raid, fight, betray, hide, and survive however you want. Staff will not protect bases or restore lost items. The hard boundary is unfair advantage, server-breaking behavior, and real-world harm.</p>
+          <div class="rules-key" aria-label="Rule legend">
+            <span><i aria-hidden="true"></i>Hard line, strictly enforced</span>
+            <span><i aria-hidden="true"></i>Vanilla play is allowed</span>
+          </div>
+        </div>
+
+        <div class="rule-grid">
+          <article class="rule-card rule-card--hard" data-reveal>
+            <p class="rule-card__meta">01 / Core rule</p>
+            <h3>No cheating or hacked clients</h3>
+            <p>Use vanilla Minecraft or approved, non-advantageous modifications.</p>
+            <ul>
+              <li><span class="rule-tag rule-tag--red">Banned</span>Hacked clients, X-Ray packs, flight, speed hacks, killauras, auto-totems, and botting.</li>
+              <li><span class="rule-tag">Allowed</span>Sodium, Iris, OptiFine, visual mods, and standard mini-maps.</li>
+              <li><span class="rule-tag rule-tag--red">Penalty</span>Permanent ban with no warning.</li>
+            </ul>
+          </article>
+          <article class="rule-card rule-card--hard" data-reveal>
+            <p class="rule-card__meta">02 / Server health</p>
+            <h3>No lag machines or exploit duping</h3>
+            <p>Keep the server playable and the rewards worth earning.</p>
+            <ul>
+              <li><span class="rule-tag rule-tag--red">Banned</span>Machines built only to crash the server or tank TPS.</li>
+              <li><span class="rule-tag rule-tag--red">Banned</span>Game-breaking duplication of shulkers, gear, or items.</li>
+              <li><span class="rule-tag">Allowed</span>Technical farms, TNT dupers for farms, and bedrock breaking.</li>
+            </ul>
+          </article>
+          <article class="rule-card" data-reveal>
+            <p class="rule-card__meta">03 / The world</p>
+            <h3>Everything else is legal</h3>
+            <p>If standard vanilla mechanics can do it, it is part of the game.</p>
+            <ul>
+              <li><span class="rule-tag">Legal</span>Griefing and stealing. Hide your base well.</li>
+              <li><span class="rule-tag">Legal</span>PvP and betrayal. Trust people at your own risk.</li>
+              <li><span class="rule-tag">Legal</span>Spawn killing and portal traps as part of the semi-anarchy experience.</li>
+            </ul>
+          </article>
+          <article class="rule-card" data-reveal>
+            <p class="rule-card__meta">04 / Chat</p>
+            <h3>Chat stays largely unmoderated</h3>
+            <p>The fight stays in the game. Real-world harm crosses the line.</p>
+            <ul>
+              <li><span class="rule-tag rule-tag--red">The line</span>No doxing, severe real-world threats, or chat/server crash spam.</li>
+              <li><span class="rule-tag rule-tag--red">Penalty</span>Mute or ban depending on severity.</li>
+              <li><span class="rule-tag">Principle</span>Keep it in Minecraft.</li>
+            </ul>
+          </article>
+          <aside class="rule-note" data-reveal>Staff will never roll back a griefed base or restore items lost to PvP, raiding, or accidents. Survival of the fittest.</aside>
+        </div>
+      </div>
+    </section>
+
+    <footer class="final-section">
+      <div class="final-shell">
+        <div data-reveal>
+          <h2>See you after hours.</h2>
+          <p>Keep the name close. The first night sets the tone, and this world is being made for players who want a server that feels like home.</p>
+          <div class="final-actions"><a class="button button--discord" href="https://discord.gg/smCFjtJXNA" target="_blank" rel="noopener noreferrer">Join Our Discord</a></div>
+        </div>
+        <div class="final-sky" data-reveal aria-hidden="true">
+          <span class="final-sky__moon"></span>
+          <span class="final-sky__star final-sky__star--one"></span>
+          <span class="final-sky__star final-sky__star--two"></span>
+          <span class="final-sky__star final-sky__star--three"></span>
+          <span class="final-sky__star final-sky__star--four"></span>
+          <span class="final-sky__star final-sky__star--five"></span>
+          <span class="final-sky__tag">After Hours SMP</span>
+        </div>
+      </div>
+      <div class="footer-line"><span>After Hours SMP</span><span>Java semi-vanilla</span><span>Est. 2024</span></div>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
